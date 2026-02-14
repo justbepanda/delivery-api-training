@@ -1,0 +1,69 @@
+services:
+  app:
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: logitrack-app
+    container_name: logitrack-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/var/www
+    networks:
+      - logitrack-network
+    depends_on:
+      - db
+      - redis
+      - meilisearch
+    tty: true
+    user: 1000:1000
+
+  db:
+    image: postgres:17-alpine
+    container_name: logitrack-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: logitrack
+    ports:
+      - "54321:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - logitrack-network
+
+  redis:
+    image: redis:alpine
+    container_name: logitrack-redis
+    networks:
+      - logitrack-network
+
+  horizon:
+    image: logitrack-app
+    container_name: logitrack-horizon
+    depends_on:
+      - redis
+      - db
+    command: php artisan horizon
+    networks:
+      - logitrack-network
+
+  meilisearch:
+    image: getmeili/meilisearch:latest
+    container_name: logitrack-meilisearch
+    ports:
+      - "7700:7700"
+    environment:
+      MEILI_MASTER_KEY: masterKey
+    networks:
+      - logitrack-network
+
+networks:
+  logitrack-network:
+    driver: bridge
+
+volumes:
+  pgdata:
