@@ -33,7 +33,7 @@ This is a training backend project built with **Laravel 12**. It demonstrates mo
 
 1.  git clone https://github.com/justbepanda/delivery-api-training.git
 
-2.  cd project-folder
+2.  cd delivery-api-training
 
 3.  make setup
 
@@ -141,7 +141,7 @@ The application will be available at: **http://localhost:8000**
 
 1.  git clone https://github.com/justbepanda/delivery-api-training.git
 
-2.  cd project-folder
+2.  cd delivery-api-training
 
 3.  make setup
 
